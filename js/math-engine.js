@@ -269,6 +269,7 @@
     if (node.type === 'call') return `${node.name === 'ln' ? 'ln' : node.name}(${format(node.arg)})`;
     if (node.type === 'unary') return `${node.op === '-' ? '−' : ''}${format(node.arg, 4)}`;
     if (node.type === 'binary') {
+      if (node.op === '/' && node.left.type === 'number' && node.left.value === 1 && node.right.type === 'binary' && node.right.op === '*') return `1 / (${format(node.right)})`;
       const p = PRECEDENCE[node.op];
       if (node.op === '^') {
         const base = format(node.left, 4);
@@ -309,7 +310,7 @@
     let px = min, py = fn(px);
     for (let i = 1; i <= count; i++) {
       const x = min + i * step, y = fn(x);
-      if (Number.isFinite(py) && Math.abs(py) < 1e-7) found.push(px);
+      if (Number.isFinite(py) && Math.abs(py) < 1e-7 && Number.isFinite(y) && Math.abs(y) >= 1e-7) found.push(px);
       if (Number.isFinite(py) && Number.isFinite(y) && py * y < 0) {
         let a = px, b = x;
         for (let j = 0; j < 45; j++) { const m = (a + b) / 2, fm = fn(m); if (!Number.isFinite(fm)) break; if (fn(a) * fm <= 0) b = m; else a = m; }
@@ -331,7 +332,7 @@
       const last = samples[samples.length - 1].y, prev = samples[samples.length - 2].y;
       let result = Number.isFinite(last) && Number.isFinite(prev) ? last + (last - prev) / 9 : last;
       if (Number.isFinite(last) && Number.isFinite(prev) && Math.abs(last - prev) > Math.max(1e-3, Math.abs(last) * 1e-3)) result = NaN;
-      if (Math.abs(last) > 1e8) result = last > 0 ? Infinity : -Infinity;
+      if (Math.abs(last) > 1e4 && Math.abs(last) > Math.abs(prev) * 1.5) result = last > 0 ? Infinity : -Infinity;
       return { side, result, samples };
     });
     const finite = sideValues.map(s => s.result);
@@ -343,21 +344,21 @@
 
   function extrema(source, kind = 'absolutos', a = -5, b = 5) {
     const tree = expression(source), d = derivative(source, 1).tree;
-    const min = kind === 'locais' ? Math.min(a, b) : a, max = kind === 'locais' ? Math.max(a, b) : b;
+    const unbounded = kind === 'locais' && (!Number.isFinite(a) || !Number.isFinite(b));
+    const min = unbounded ? -50 : Math.min(a, b), max = unbounded ? 50 : Math.max(a, b);
     if (!Number.isFinite(min) || !Number.isFinite(max) || min >= max) throw new Error('Informe um intervalo válido, com a < b.');
     const fn = x => safeEval(tree, { x }), dfn = d ? x => safeEval(d, { x }) : x => numericDerivative(tree, x);
-    const critical = roots(dfn, min, max, 900).filter(x => x > min + 1e-5 && x < max - 1e-5);
+    const critical = roots(dfn, min, max, 1400).filter(x => x > min + 1e-5 && x < max - 1e-5);
     const points = critical.map(x => {
-      const y = fn(x), delta = Math.max(1e-3, (max-min)/10000), before = fn(x-delta), after = fn(x+delta);
+      const y = fn(x), delta = Math.max(1e-4, (max-min)/100000), before = fn(x-delta), after = fn(x+delta);
       const type = before < y && after < y ? 'max' : before > y && after > y ? 'min' : 'crítico';
       return { x, y, type };
-    }).filter(p => Number.isFinite(p.y));
+    }).filter(p => Number.isFinite(p.y) && (p.type === 'max' || p.type === 'min'));
     const values = kind === 'absolutos' ? [...points, { x: min, y: fn(min), type: 'ponta' }, { x: max, y: fn(max), type: 'ponta' }].filter(p => Number.isFinite(p.y)) : points;
-    const maximum = values.length ? values.reduce((a,b) => b.y > a.y ? b : a) : null;
-    const minimum = values.length ? values.reduce((a,b) => b.y < a.y ? b : a) : null;
-    const sorted = [min, ...critical, max].sort((x,y) => x-y);
-    const signs = [];
-    for (let i=0; i<sorted.length-1; i++) { const mid=(sorted[i]+sorted[i+1])/2, s=dfn(mid); signs.push({ intervalo:`(${formatNumber(sorted[i])}, ${formatNumber(sorted[i+1])})`, sinal:s>=0?'+':'−', comportamento:s>=0?'Crescente':'Decrescente' }); }
+    const maximum = kind === 'absolutos' && values.length ? values.reduce((a,b) => b.y > a.y ? b : a) : points.find(p=>p.type==='max') || null;
+    const minimum = kind === 'absolutos' && values.length ? values.reduce((a,b) => b.y < a.y ? b : a) : points.find(p=>p.type==='min') || null;
+    const sorted = [min, ...critical, max].sort((x,y) => x-y), signs = [];
+    for (let i=0; i<sorted.length-1; i++) { const mid=(sorted[i]+sorted[i+1])/2, sv=dfn(mid); if(Number.isFinite(sv)) signs.push({ intervalo:`(${i===0&&unbounded?'−∞':formatNumber(sorted[i])}, ${i===sorted.length-2&&unbounded?'∞':formatNumber(sorted[i+1])})`, sinal:sv>=0?'+':'−', comportamento:sv>=0?'Crescente':'Decrescente' }); }
     return { tree, derivative: d, points, values, maximum, minimum, signs };
   }
 
