@@ -4,12 +4,6 @@ MiniGeo é uma calculadora gráfica educacional inspirada no GeoGebra, recriada 
 
 ## Como abrir
 
-### Acesse pelo link:
-
-<a>https://devfuques.github.io/mini-geogebra/<a>
-
-### OU
-
 Não há dependências externas nem etapa de build. A partir desta pasta, execute:
 
 ```bash
@@ -25,6 +19,8 @@ Depois abra `http://localhost:3000/`. Também é possível abrir `index.html` di
 - Funções `sin`, `cos`, `tan`, `sqrt`, `abs`, `ln`, `log`, `exp`, `asin`, `acos`, `atan`, `floor`, `ceil` e `round`.
 - Funções múltiplas no mesmo projeto, com cores, seleção, edição, remoção e visibilidade; o botão **+** da lista de objetos abre um diálogo para criar a próxima função.
 - Gráfico SVG dinâmico com eixos, grade, zoom, deslocamento por arraste e centralização.
+- Gráficos das telas de derivada, limite, extremos e otimização com zoom persistente no domínio matemático.
+- Editor de pontos nos gráficos dedicados: coordenadas, rótulos, remoção por clique e alternância entre bolinha aberta e fechada.
 - Painel de análise recolhível pelo botão **Análise** da barra de ferramentas, deixando mais espaço para o gráfico.
 - Guia **Como escrever** no campo de comando, com tabela de sintaxe e exemplos clicáveis.
 - Limites bilaterais e laterais por aproximação numérica, tabela de amostras, identificação básica de divergência e extrapolação para melhorar a precisão de limites suaves.
@@ -75,31 +71,3 @@ public/manus-routes.json    rotas reconhecidas pelo Preview Webdev
 Os cálculos são numéricos quando o problema exige busca, amostragem ou comparação de candidatos. A derivação usa regras simbólicas para a árvore de expressão suportada. Limites em pontos problemáticos, assíntotas e problemas de otimização muito não lineares são apresentados com aproximações e avisos quando não é possível garantir uma forma fechada.
 
 O projeto não usa backend, conta de usuário ou banco de dados: o estado local é armazenado no navegador. As fontes Instrument Sans e STIX Two Text vêm do Google Fonts, com fallback para fontes do sistema quando não há internet.
-
-## Equipe de Desenvolvimento:
-
-QA e DevOps:
-
-- Fernando Fuques
-  
-- Yan Ramos
-
-UX/UI:
-
-- Rennan Pereira
-
-- Guilherme Amorim
-
-Lógica Matemática:
-
-- Moisés Jesus Silva
-  
-- Bruno Sergio Santana
-
-- PATRIC, [Sobrenome]
-
-Gráfico e Integração:
-
-- Brian Macêdo
-
-- Guilhermo Antonio

@@ -316,7 +316,7 @@
             <div class="acoes-resultado"><button class="btn" type="button" data-acao="copiar"><svg><use href="#i-copiar"/></svg>Copiar</button><button class="btn btn-caneta" type="button" data-acao="enviar">Adicionar ao gráfico principal</button></div></div>
           <p class="destaque-sub" data-campo="funcao">f(x) = x³ − 3x + 1</p>
           <p class="destaque" data-campo="resultado">f′(x) = 3x² − 3</p>
-          <div class="valores"><span>Em x = 2: <b data-campo="valor-derivada">f′(2) = 9</b></span><span><b data-campo="valor-funcao">f(2) = 3</b></span><span>Tangente: <b data-campo="tangente">y = 9x − 15</b></span></div>
+          <div class="valores"><span>Em <b data-campo="ponto-rotulo">x = 2</b>: <b data-campo="valor-derivada">f′(2) = 9</b></span><span><b data-campo="valor-funcao">f(2) = 3</b></span><span>Tangente: <b data-campo="tangente">y = 9x − 15</b></span></div>
         </div>
 
         <div class="calc-colunas tres">
@@ -325,7 +325,7 @@
             <div class="cartao">
               <h2 class="cartao-titulo">Gráfico</h2>
               <div class="papel grafico-cartao">
-                <svg viewBox="0 0 560 280" role="img" aria-label="Gráficos de f e f′ com a tangente em x = 2">
+                <svg viewBox="0 0 560 280" role="img" aria-label="Gráficos de f e f′ com a tangente em x = 2" data-grafico-derivada>
                   <path d="M0 150H560M230 0V280" stroke="#8C95A8" stroke-width="1.5"/>
                   <g font-family="Instrument Sans, sans-serif" font-size="12" fill="#636C80" text-anchor="middle"><text x="110" y="166">−2</text><text x="350" y="166">2</text><text x="470" y="166">4</text></g>
                   <g data-camada="t"><path d="M278 196.8L446 45.6" stroke="#636C80" stroke-width="2" stroke-dasharray="7 5"/></g>
@@ -337,7 +337,7 @@
               <div class="legenda">
                 <label class="marcar"><input type="checkbox" checked data-camada-alvo="f"><span class="amostra" style="color:var(--caneta)"></span>f(x)</label>
                 <label class="marcar"><input type="checkbox" checked data-camada-alvo="d"><span class="amostra" style="color:var(--vermelho)"></span>f′(x)</label>
-                <label class="marcar"><input type="checkbox" checked data-camada-alvo="t"><span class="amostra tracejada" style="color:var(--tinta-3)"></span>Tangente em x</label>
+                <label class="marcar"><input type="checkbox" checked data-camada-alvo="t"><span class="amostra tracejada" style="color:var(--tinta-3)"></span><span data-legenda="tangente">Tangente em x = 2</span></label>
               </div>
             </div>
           </div>

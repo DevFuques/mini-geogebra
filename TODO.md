@@ -5,6 +5,8 @@
 - [x] Permitir múltiplas funções, edição, remoção, visibilidade, cores e avaliação em pontos.
 - [x] Oferecer o botão **+** na lista de objetos, com diálogo de criação, sugestão do próximo nome livre e validação da expressão.
 - [x] Gerar gráficos dinamicamente com eixos, grade, zoom, deslocamento, coordenadas, centralização e ajuste da visualização.
+- [x] Corrigir o zoom dos gráficos dedicados de derivada, limite, máximos e mínimos e otimização, preservando o domínio matemático após a renderização.
+- [x] Permitir marcar pontos nos gráficos dedicados, exibir sua coordenada/legenda, remover pontos pela legenda e alternar entre bolinha aberta e fechada.
 - [x] Permitir ocultar e reexibir o painel de análise, ampliando a área do gráfico, com a preferência salva no projeto.
 - [x] Exibir um guia **Como escrever** com a sintaxe aceita e exemplos que preenchem o campo de comando.
 - [x] Calcular limites bilaterais e laterais, pontos finitos, tabela de aproximação e divergência básica; limites em assíntotas recebem indicação de resultado indefinido ou infinito quando identificados numericamente.
